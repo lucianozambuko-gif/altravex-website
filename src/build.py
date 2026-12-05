@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Generates the static Altravex site. Shared header/footer, one template per page."""
-import sys, os
+import sys, os, hashlib
 OUT = sys.argv[1]
+def _ver():
+    h = hashlib.sha1()
+    for f in ("assets/css/site.css", "assets/js/site.js"):
+        h.update(open(os.path.join(OUT, f), "rb").read())
+    return h.hexdigest()[:8]
+VER = _ver()
 
 WA_NUM = "263777707983"
 WA_DISPLAY = "+263 777 707 983"
@@ -65,11 +71,11 @@ FOOTER = f'''<footer class="site-footer">
       <div><h4>Divisions</h4><ul>{"".join(f'<li><a href="{k}.html">{n.replace("Altravex ","")}</a></li>' for k,n,_,_ in DIVS)}</ul></div>
       <div><h4>Contact</h4><ul><li>Harare, Zimbabwe</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved.</span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
+    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v3</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
   </div>
 </footer>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}<span>WhatsApp us</span></a>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v={VER}" defer></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>'''
 
 def cta(title="Tell us what you need to build, power or protect.", accent_msg=None):
@@ -92,7 +98,7 @@ def page(fname, title, desc, body_cls, active, content):
 <link rel="icon" type="image/png" href="assets/img/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v={VER}">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="{body_cls}">
@@ -158,12 +164,20 @@ home = f'''
   {geo()}
   <div class="wrap">
     <span class="eyebrow">Altravex Corporation</span>
-    <h1>Building, powering and protecting business across Southern Africa.</h1>
+    <h1 class="verbs"><span class="verb">Building</span>, <span class="verb">powering</span> and <span class="verb">protecting</span> business across Southern Africa.</h1>
     <p class="lede">A multi-sector group with four specialist divisions, from the plant floor to the boardroom. World-class capability, delivered with local understanding, accountability and speed.</p>
     <div class="hero-actions"><a class="btn arrow" href="#divisions">Our divisions</a><a class="btn solid" style="--accent:var(--navy)" href="contact.html">Contact us</a></div>
   </div>
 </div>
 
+
+<section class="stats"><div class="wrap">
+  <div class="stat"><b data-count="4">4</b><span>Specialist divisions</span></div>
+  <div class="stat"><b data-count="10" data-suffix="+">10+</b><span>Years of engineering experience at the helm</span></div>
+  <div class="stat"><b data-count="5">5</b><span>Sectors served</span></div>
+  <div class="stat"><b data-count="2">2</b><span>Currencies quoted: USD and ZAR</span></div>
+</div></section>
+<div class="marquee" aria-label="Technologies we work with"><div class="track"><span>OpenText</span><span>Ajax Systems</span><span>Hikvision</span><span>Dahua</span><span>Texecom</span><span>IDEMIA</span><span>ZKTeco</span><span>n8n</span><span>WhatsApp Business API</span><span>OpenText</span><span>Ajax Systems</span><span>Hikvision</span><span>Dahua</span><span>Texecom</span><span>IDEMIA</span><span>ZKTeco</span><span>n8n</span><span>WhatsApp Business API</span></div></div>
 <section id="divisions">
   <div class="wrap">
     <div class="section-head">

@@ -387,10 +387,78 @@ html.js .wa-float { opacity: 0; transform: translateY(16px); animation: rise .6s
 .btn { transition: background .25s, color .25s, transform .25s var(--ease), box-shadow .25s; }
 .btn:hover { transform: translateY(-2px); }
 
+/* ---------- v3: more life ---------- */
+/* Headline words rise in one by one */
+html.js .hero h1, html.js .div-hero h1 { animation: none; opacity: 1; transform: none; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w > i { font-style: normal; display: inline-block; transform: translateY(105%); animation: wordup .9s var(--ease) forwards; animation-delay: calc(.2s + var(--k) * 70ms); }
+@keyframes wordup { to { transform: none; } }
+
+/* Home hero: verbs light up in turn */
+.verb { position: relative; display: inline-block; transition: color .6s ease; }
+.verb::after { content: ""; position: absolute; left: 0; bottom: .06em; height: 3px; width: 100%; background: #1f5cff; transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+.verb.on { color: #24418f; }
+.verb.on::after { transform: scaleX(1); }
+.verb:nth-of-type(2).on::after { background: #c26a12; } .verb:nth-of-type(2).on { color: #9a540e; }
+.verb:nth-of-type(3).on::after { background: #6b2533; } .verb:nth-of-type(3).on { color: #6b2533; }
+
+/* Hero line field keeps moving slowly; mouse parallax via JS */
+.hero-geo { transition: transform .6s var(--ease); }
+html.js .hero-geo g { animation: sway 18s ease-in-out 2.6s infinite alternate; }
+@keyframes sway { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+.hero::after, .div-hero .sheen { content: ""; position: absolute; top: 0; bottom: 0; width: 30%; left: -40%; background: linear-gradient(100deg, transparent, rgba(31,92,255,.06), transparent); animation: sheen 9s ease-in-out 1.5s infinite; pointer-events: none; z-index: 1; }
+@keyframes sheen { 0% { left: -40%; } 60%, 100% { left: 120%; } }
+
+/* Floating chevrons echoing the ATX mark */
+.chev { position: absolute; z-index: 1; width: 90px; height: 90px; border-left: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: .08; animation: float 12s ease-in-out infinite; pointer-events: none; }
+.hero .chev { color: var(--navy); } .div-hero .chev { color: #fff; }
+.chev.c1 { right: 18%; top: 22%; } .chev.c2 { right: 6%; top: 58%; width: 60px; height: 60px; animation-delay: -4s; } .chev.c3 { right: 32%; top: 70%; width: 40px; height: 40px; animation-delay: -8s; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(-22px) rotate(45deg); } }
+
+/* Stats band with count-up */
+.stats { padding: 0; border-bottom: 1px solid var(--line); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stat { padding: 46px 28px 42px; border-left: 1px solid var(--line); }
+.stat:last-child { border-right: 1px solid var(--line); }
+.stat b { display: block; font-family: var(--display); font-weight: 500; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; color: var(--navy); margin-bottom: 12px; }
+.stat span { font-size: .9rem; color: var(--slate); }
+@media (max-width: 860px) { .stats .wrap { grid-template-columns: 1fr 1fr; padding: 0; } .stat { border-bottom: 1px solid var(--line); } }
+
+/* Brand strip, continuously scrolling */
+.marquee { overflow: hidden; background: var(--navy); color: #c3c9d6; padding: 22px 0; position: relative; }
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; }
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--navy), transparent); }
+.marquee::after { right: 0; background: linear-gradient(-90deg, var(--navy), transparent); }
+.track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
+.track span { font-family: var(--display); font-size: 1.15rem; letter-spacing: .04em; padding: 0 44px; white-space: nowrap; position: relative; }
+.track span::after { content: ""; position: absolute; right: -3px; top: 50%; width: 6px; height: 6px; background: #3f5a9e; transform: rotate(45deg) translateY(-50%); }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* Cursor spotlight on cards and partner tiles */
+.division-card, .partner, .sec-col, .pillars > div { position: relative; }
+.division-card::after, .partner::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(31,92,255,.10), transparent 60%); }
+.division-card:hover::after, .partner:hover::after { opacity: 1; }
+.division-card.c-technical::after { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(194,106,18,.16), transparent 60%); }
+.division-card.c-trade::after { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(15,116,102,.18), transparent 60%); }
+.division-card.c-intel::after { background: radial-gradient(320px circle at var(--mx) var(--my), rgba(160,60,80,.20), transparent 60%); }
+.division-card .go { transition: transform .3s var(--ease); }
+.division-card:hover .go { transform: translateX(6px); }
+
+/* Navy sections: slow moving light */
+section.navy { position: relative; overflow: hidden; }
+section.navy::before { content: ""; position: absolute; width: 60vw; height: 60vw; right: -20vw; top: -30vw; background: radial-gradient(circle, rgba(63,90,158,.28), transparent 60%); animation: orbit 20s ease-in-out infinite alternate; pointer-events: none; }
+section.navy > .wrap { position: relative; z-index: 1; }
+@keyframes orbit { to { transform: translate(-30vw, 30vw); } }
+
+/* Stronger scroll reveals */
+html.js .reveal { transform: translateY(40px); }
+html.js .split > div.reveal:first-child { transform: translateX(-40px); }
+html.js .services li.reveal { transform: translateX(30px); }
+html.js .reveal.in { transform: none; }
+.ver { opacity: .5; margin-left: 8px; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html.js .reveal, html.js .hero *, html.js .div-hero *, html.js .wa-float { opacity: 1 !important; transform: none !important; }
-  html.js .hero-geo line, html.js .motif * { stroke-dashoffset: 0 !important; opacity: 1 !important; }
-  html.js .division-card.reveal::before { transform: none !important; }
-  html.js .steps div.reveal { border-top-color: var(--accent); }
+  /* Keep fades and drawings; stop continuous movement only */
+  .track, .chev, section.navy::before, .hero::after, html.js .hero-geo g, html.js .hero-geo path, .route-dot, .wa-float::before, body.div-digital .div-hero::after { animation: none !important; }
 }
