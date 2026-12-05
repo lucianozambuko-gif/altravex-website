@@ -276,3 +276,121 @@ body.div-intel section.navy { background: #16161b; }
 .founder-mark span { font-family: var(--display); font-size: 3rem; font-weight: 500; letter-spacing: .04em; line-height: 1; }
 .founder-mark small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #9aa3b5; margin-top: 10px; }
 @media (max-width: 860px) { .motif { max-width: 240px; margin-top: 20px; } .founder-mark { width: 150px; height: 170px; } }
+
+/* Partnerships */
+.partners { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.partner { position: relative; padding: 40px 32px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: background .3s; }
+.partner:hover { background: var(--mist); }
+.plogo { height: 64px; display: flex; align-items: center; margin-bottom: 28px; }
+.plogo img { max-height: 48px; max-width: 200px; width: auto; filter: grayscale(1); opacity: .75; transition: filter .35s, opacity .35s; }
+.partner:hover .plogo img { filter: none; opacity: 1; }
+.wordmark { font-family: var(--display); font-size: 1.7rem; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); opacity: .8; transition: opacity .3s, color .3s; }
+.wm-ajax { letter-spacing: .02em; text-transform: uppercase; font-size: 1.45rem; }
+.wm-hikvision { text-transform: uppercase; letter-spacing: .04em; font-size: 1.45rem; }
+.partner:hover .wordmark { opacity: 1; }
+.partner p { margin: 0; font-size: .95rem; }
+.partner p span { color: var(--slate); }
+.ptag { position: absolute; top: 20px; right: 22px; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--slate-2); }
+
+/* Security */
+.security { position: relative; overflow: hidden; }
+.sec-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.14); }
+.sec-col { padding: 36px 36px 36px 0; }
+.sec-col + .sec-col { padding-left: 36px; border-left: 1px solid rgba(255,255,255,.14); }
+.sec-n { font-size: .78rem; letter-spacing: .16em; color: #e0a868; }
+.sec-col h3 { margin-top: 18px; font-weight: 500; }
+.sec-col p { color: #c3c9d6; font-size: .96rem; }
+.brands { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.brands li { font-size: .82rem; padding: 6px 12px; border: 1px solid rgba(255,255,255,.22); color: #fff; letter-spacing: .02em; transition: border-color .25s, background .25s; }
+.brands li:hover { border-color: var(--accent); background: rgba(194,106,18,.15); }
+@media (max-width: 860px) {
+  .partners, .sec-grid { grid-template-columns: 1fr; }
+  .sec-col, .sec-col + .sec-col { padding: 28px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+}
+
+/* ---------- Motion: restrained, purposeful ---------- */
+:root { --ease: cubic-bezier(.2,.7,.2,1); }
+.site-header { transition: box-shadow .3s, height .3s; }
+.site-header.scrolled { box-shadow: 0 6px 24px rgba(20,28,51,.07); }
+
+/* Scroll reveal (only when JS is on) */
+html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+html.js .reveal.in { opacity: 1; transform: none; }
+
+/* Hero entrance */
+html.js .hero .eyebrow, html.js .div-hero .eyebrow, html.js .div-hero .num, html.js .div-hero .crumb,
+html.js .hero h1, html.js .div-hero h1, html.js .hero .lede, html.js .div-hero .lede, html.js .hero-actions {
+  opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards;
+}
+html.js .div-hero .crumb { animation-delay: .05s; }
+html.js .hero .eyebrow, html.js .div-hero .num { animation-delay: .1s; }
+html.js .div-hero .eyebrow { animation-delay: .15s; }
+html.js .hero h1, html.js .div-hero h1 { animation-delay: .22s; }
+html.js .hero .lede, html.js .div-hero .lede { animation-delay: .38s; }
+html.js .hero-actions { animation-delay: .52s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* Eyebrow rule draws in */
+.eyebrow { position: relative; }
+html.js .reveal .eyebrow::after, html.js .hero .eyebrow::after { content: ""; display: inline-block; vertical-align: middle; height: 1px; width: 0; background: currentColor; margin-left: 12px; opacity: .5; transition: width 1s var(--ease) .3s; }
+html.js .reveal.in .eyebrow::after { width: 36px; }
+html.js .hero .eyebrow::after { animation: grow 1s var(--ease) .6s forwards; }
+@keyframes grow { to { width: 36px; } }
+
+/* Geometric lines draw, then drift very slowly */
+html.js .hero-geo line { stroke-dasharray: 800; stroke-dashoffset: 800; animation: draw 2.6s var(--ease) forwards; }
+html.js .hero-geo line:nth-child(odd) { animation-delay: .25s; }
+html.js .hero-geo line:nth-child(3n) { animation-delay: .5s; }
+html.js .hero-geo path { opacity: 0; animation: fadein 1.6s ease 1.2s forwards, drift 14s ease-in-out 2.8s infinite alternate; transform-origin: center; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fadein { to { opacity: 1; } }
+@keyframes drift { from { transform: translate(0,0); } to { transform: translate(-14px, 10px); } }
+
+/* Division card accent bar grows; gentle lift */
+.division-card::before { transform-origin: left; transition: transform .9s var(--ease); }
+html.js .division-card.reveal::before { transform: scaleX(0); }
+html.js .division-card.reveal.in::before { transform: scaleX(1); transition-delay: calc(var(--i, 0) * 120ms + .25s); }
+.division-card .go::after { display: inline-block; }
+.division-card, .partner { will-change: transform; }
+.division-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20,28,51,.14); z-index: 2; }
+.division-card { transition: background .3s, color .3s, transform .35s var(--ease), box-shadow .35s; }
+
+/* Steps top rule grows */
+html.js .steps div.reveal { border-top-color: transparent; position: relative; }
+html.js .steps div.reveal::after { content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: 0; background: var(--accent); transition: width 1s var(--ease); transition-delay: calc(var(--i,0) * 140ms + .2s); }
+html.js .steps div.reveal.in::after { width: 100%; }
+
+/* Services rows: number slides in */
+.services li { transition: background .3s, padding .3s var(--ease); }
+.services li:hover { background: #fff; padding-left: 14px; }
+
+/* Motif illustrations draw when visible */
+html.js .motif line, html.js .motif path, html.js .motif rect { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 2.2s var(--ease); }
+html.js .motif.in line, html.js .motif.in path, html.js .motif.in rect { stroke-dashoffset: 0; }
+html.js .motif circle, html.js .motif text { opacity: 0; transition: opacity .8s ease 1.2s; }
+html.js .motif.in circle, html.js .motif.in text { opacity: 1; }
+body.div-digital .motif.in circle[r="7"] { animation: pulse 2.8s ease-in-out 2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+/* Trade route: a dot travels the corridor */
+.route-dot { offset-path: path("M60 70 C 140 120, 120 220, 260 270"); offset-distance: 0%; opacity: 0; }
+html.js .motif.in .route-dot { animation: travel 4.5s ease-in-out 2.2s infinite; }
+@keyframes travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+
+/* Digital hero: slow light sweep */
+body.div-digital .div-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 40%, rgba(31,92,255,.22), transparent 40%); animation: glow 10s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes glow { from { transform: translateX(0); opacity: .6; } to { transform: translateX(-8%); opacity: 1; } }
+
+/* WhatsApp button: one-time attention cue, then calm */
+html.js .wa-float { opacity: 0; transform: translateY(16px); animation: rise .6s var(--ease) 1.4s forwards; }
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 40px; box-shadow: 0 0 0 0 rgba(31,143,78,.5); animation: ring 2.4s ease-out 2.2s 2; }
+@keyframes ring { to { box-shadow: 0 0 0 16px rgba(31,143,78,0); } }
+.btn { transition: background .25s, color .25s, transform .25s var(--ease), box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html.js .reveal, html.js .hero *, html.js .div-hero *, html.js .wa-float { opacity: 1 !important; transform: none !important; }
+  html.js .hero-geo line, html.js .motif * { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+  html.js .division-card.reveal::before { transform: none !important; }
+  html.js .steps div.reveal { border-top-color: var(--accent); }
+}

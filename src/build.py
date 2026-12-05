@@ -17,7 +17,7 @@ WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 
 DIVS = [
     ("digital", "Altravex Digital", "AI automation and enterprise content management", "01"),
-    ("technical", "Altravex Technical", "Electrical, control and industrial automation", "02"),
+    ("technical", "Altravex Technical", "Electrical, control, automation and security systems", "02"),
     ("trade", "Altravex Trade", "Sourcing, supply and cross-border trade", "03"),
     ("intel", "Altravex Intel &amp; Investigations", "Due diligence and background verification", "04"),
 ]
@@ -61,14 +61,15 @@ FOOTER = f'''<footer class="site-footer">
         <img src="assets/img/logo-full-white.png" alt="Altravex Corporation">
         <p>A Zimbabwe-headquartered, multi-sector group delivering digital, technical, trade and intelligence capability across Southern Africa.</p>
       </div>
-      <div><h4>Group</h4><ul><li><a href="about.html">About Altravex</a></li><li><a href="index.html#approach">Our approach</a></li><li><a href="index.html#sectors">Sectors</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Group</h4><ul><li><a href="about.html">About Altravex</a></li><li><a href="index.html#approach">Our approach</a></li><li><a href="index.html#partners">Partners</a></li><li><a href="technical.html#security">Security systems</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><h4>Divisions</h4><ul>{"".join(f'<li><a href="{k}.html">{n.replace("Altravex ","")}</a></li>' for k,n,_,_ in DIVS)}</ul></div>
       <div><h4>Contact</h4><ul><li>Harare, Zimbabwe</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved.</span><span>Regional affiliate: Veritas Business Group (Pty) Ltd, South Africa</span></div>
+    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved.</span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
   </div>
 </footer>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}<span>WhatsApp us</span></a>
+<script src="assets/js/site.js" defer></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>'''
 
 def cta(title="Tell us what you need to build, power or protect.", accent_msg=None):
@@ -92,6 +93,7 @@ def page(fname, title, desc, body_cls, active, content):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="{body_cls}">
 {header(active)}
@@ -105,6 +107,39 @@ def page(fname, title, desc, body_cls, active, content):
     with open(os.path.join(OUT, fname), "w") as f:
         f.write(html)
 
+
+PARTNERS = [
+    ("opentext", "OpenText", "Enterprise information management", "Digital"),
+    ("ajax", "Ajax Systems", "Wireless security and intruder alarms", "Technical"),
+    ("hikvision", "Hikvision", "CCTV and access control", "Technical"),
+]
+def partner_logo(slug, name):
+    """Uses the official logo file if it has been added to site/assets/img/partners/, else a neutral wordmark."""
+    for ext in ("svg", "png", "webp", "jpg"):
+        if os.path.exists(os.path.join(OUT, "assets/img/partners", f"{slug}.{ext}")):
+            return f'<img src="assets/img/partners/{slug}.{ext}" alt="{name}" loading="lazy">'
+    return f'<span class="wordmark wm-{slug}">{name}</span>'
+def partners_block(slugs=None, title="Technology partners", intro="We work with established technology manufacturers, so what we install and deploy is supported for the long term."):
+    items = [p for p in PARTNERS if slugs is None or p[0] in slugs]
+    cards = "".join(f'<div class="partner"><div class="plogo">{partner_logo(k, n)}</div><p><strong>{n}</strong><br><span>{d}</span></p><span class="ptag">{dv}</span></div>' for k, n, d, dv in items)
+    return f'''<section class="partners-sec" id="partners"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow">Partnerships</span><h2>{title}</h2></div><p>{intro}</p></div>
+  <div class="partners" style="--cols:{len(items)}">{cards}</div>
+</div></section>'''
+
+SECURITY = [
+    ("Intruder alarms", "Wireless and wired intrusion detection, monitored and maintained.", ["Ajax Systems", "Texecom"]),
+    ("CCTV and video surveillance", "IP camera systems, recording and remote viewing, designed around the risks on site.", ["Hikvision", "Dahua"]),
+    ("Access control", "Card, PIN and biometric access for doors, gates and turnstiles, with audit trails.", ["Hikvision", "IDEMIA", "ZKTeco"]),
+]
+def security_block():
+    cols = "".join(f'<div class="sec-col"><span class="sec-n">0{i+1}</span><h3>{h}</h3><p>{d}</p><ul class="brands">{"".join(f"<li>{b}</li>" for b in bs)}</ul></div>' for i, (h, d, bs) in enumerate(SECURITY))
+    return f'''<section class="navy security" id="security"><div class="wrap">
+  <div class="section-head"><div><span class="eyebrow" style="color:#e0a868">Security systems</span><h2>Protect people, sites and assets.</h2></div>
+  <p style="color:#c3c9d6">We design, install and maintain integrated security systems using proven international brands, installed by the same electrical team that builds your power and control systems.</p></div>
+  <div class="sec-grid">{cols}</div>
+</div></section>'''
+
 # ---------------- HOME ----------------
 div_cards = "".join(f'''<a class="division-card c-{k}" href="{k}.html">
   <span class="idx">DIVISION {i}</span>
@@ -113,7 +148,7 @@ div_cards = "".join(f'''<a class="division-card c-{k}" href="{k}.html">
   <span class="go arrow">Explore {n.replace("Altravex ","").replace(" &amp; Investigations","")} </span>
 </a>''' for (k, n, t, i), blurb in zip(DIVS, [
     "AI and automation systems that remove manual work from daily operations, beginning with an audit of how the business actually runs.",
-    "Our engineering heritage. Electrical and control solutions built to the standards industrial and commercial sites demand.",
+    "Our engineering heritage. Electrical, control and security systems built to the standards industrial and commercial sites demand.",
     "Connecting regional buyers with dependable suppliers, with the documentation discipline cross-border trade requires.",
     "Verified facts on the people and companies leaders deal with. Confidential, evidence-based reporting.",
 ]))
@@ -144,7 +179,7 @@ home = f'''
     <div><span class="eyebrow">Who we are</span></div>
     <div>
       <p class="big">Altravex was founded on a simple conviction: businesses in our region deserve world-class capability, delivered with local understanding, accountability and speed.</p>
-      <p class="muted">Headquartered in Harare with regional reach into South Africa through our affiliate Veritas Business Group (Pty) Ltd, we bring the same rigour to commissioning a control system, verifying a counterparty or automating a workflow.</p>
+      <p class="muted">Headquartered in Harare and serving clients across the region, we bring the same rigour to commissioning a control system, verifying a counterparty or automating a workflow.</p>
       <a class="textlink" href="about.html" style="--accent:var(--navy)"><span class="arrow">About the group </span></a>
     </div>
   </div>
@@ -159,7 +194,7 @@ home = f'''
     <div class="pillars">
       <div><h3>Engineering-grade rigour</h3><p>Our leadership comes from the plant floor. We build, test and commission, rather than just advise.</p></div>
       <div><h3>One group, many capabilities</h3><p>Digital, technical, trade and intelligence services under one accountable roof.</p></div>
-      <div><h3>Regional footprint</h3><p>Headquartered in Harare, with South African reach through Veritas Business Group (Pty) Ltd.</p></div>
+      <div><h3>Regional footprint</h3><p>Headquartered in Harare and working across the Zimbabwe and South Africa corridor, with a South African affiliate in development.</p></div>
       <div><h3>Audit-first methodology</h3><p>We diagnose before we prescribe, so every engagement is tied to measurable outcomes.</p></div>
       <div><h3>Compliance by design</h3><p>Structured for lawful, transparent operation in both Zimbabwe and South Africa.</p></div>
       <div><h3>USD and ZAR pricing</h3><p>Commercial terms that work for clients on both sides of the Limpopo.</p></div>
@@ -167,6 +202,7 @@ home = f'''
   </div>
 </section>
 
+{partners_block()}
 <section id="sectors" class="tight">
   <div class="wrap">
     <span class="eyebrow">Sectors we serve</span>
@@ -202,7 +238,7 @@ about = f'''
     <div>
       <p class="big">Our work spans the full chain from the plant floor to the boardroom.</p>
       <p class="muted">We were founded on a simple conviction: that businesses in our region deserve world-class capability delivered with local understanding, accountability and speed. The same discipline that goes into commissioning a control system, verifying a counterparty or automating a workflow goes into everything we deliver.</p>
-      <p class="muted">We operate from Harare with regional reach into South Africa, supported by our affiliate Veritas Business Group (Pty) Ltd.</p>
+      <p class="muted">We operate from Harare and serve clients across the region. Our South African affiliate, Veritas Business Group (Pty) Ltd, is being established to extend that reach.</p>
     </div>
   </div>
 </section>
@@ -229,10 +265,11 @@ about = f'''
   </div>
 </section>
 
+{partners_block()}
 <section class="navy">
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow" style="color:#9fb0d6">Group structure</span><h2>One accountable group.</h2></div>
-    <p style="color:#c3c9d6">Four specialist divisions under Altravex Corporation Private Limited, with regional reach through Veritas Business Group (Pty) Ltd in South Africa.</p></div>
+    <p style="color:#c3c9d6">Four specialist divisions under Altravex Corporation Private Limited, headquartered in Harare. A South African affiliate, Veritas Business Group (Pty) Ltd, is launching soon.</p></div>
     <div class="pillars" style="grid-template-columns:repeat(4,1fr)">
       {"".join(f'<div style="border-top:3px solid {COLORS[k]};padding-left:24px;padding-right:24px"><span style="font-size:.78rem;letter-spacing:.16em;color:#8a93a3">DIVISION {i}</span><h3 style="margin-top:14px">{n.replace("Altravex ","")}</h3><p>{t}</p><a class="textlink" style="--accent:#fff;margin-top:14px" href="{k}.html"><span class="arrow">Visit </span></a></div>' for k,n,t,i in DIVS)}
     </div>
@@ -262,7 +299,8 @@ def _route():
       '<g font-family="Inter,sans-serif" font-size="12" fill="#5b6679" letter-spacing="1.5">'
       '<circle cx="60" cy="70" r="7" fill="var(--accent)"/><text x="76" y="66">HARARE</text>'
       '<circle cx="260" cy="270" r="7" fill="#fff" stroke="var(--accent)" stroke-width="2"/><text x="160" y="300">JOHANNESBURG</text>'
-      '<circle cx="300" cy="120" r="4" fill="#c5cbd6"/><text x="250" y="108" fill="#8a93a3">REGIONAL</text></g>')
+      '<circle cx="300" cy="120" r="4" fill="#c5cbd6"/><text x="250" y="108" fill="#8a93a3">REGIONAL</text></g>'
+      '<circle class="route-dot" r="4" fill="var(--accent)"/>')
 def _intel():
     rows="".join(f'<line x1="20" y1="{40+i*28}" x2="{340-(i*37)%140}" y2="{40+i*28}" stroke="{"var(--accent)" if i==4 else "#c5cbd6"}" stroke-width="{3 if i==4 else 1.2}"/>' for i in range(9))
     return rows+'<rect x="20" y="20" width="320" height="270" fill="none" stroke="#c5cbd6"/>'
@@ -326,34 +364,37 @@ division("digital", "01", "Altravex Digital", "AI automation and ECM",
      ("Design", "We recommend the few automations with the clearest return, and agree the measures up front."),
      ("Build", "We deploy, integrate and test against real data and real users."),
      ("Train and support", "We hand over with training, documentation and ongoing support.")],
-    "", "Find out where automation would move your numbers.",
+    partners_block(["opentext"], "Built on OpenText", "For enterprise content management we deploy and configure OpenText, a global leader in information management."),
+    "Find out where automation would move your numbers.",
     "Hello Altravex Digital, I'd like to discuss an automation audit.",
     "Altravex Digital | AI automation, WhatsApp Business API and ECM",
     "AI automation with n8n, WhatsApp Business API solutions, OpenText enterprise content management and corporate AI training.")
 
 division("technical", "02", "Altravex Technical", "Electrical, control and automation",
-    "Electrical and control systems, built to industrial standard.",
-    "Our engineering heritage. We deliver electrical installation, control systems and industrial automation for industrial, mining and commercial sites, and keep them running.",
+    "Electrical, control and security systems, built to industrial standard.",
+    "Our engineering heritage. We deliver electrical installation, control systems, industrial automation and integrated security for industrial, mining and commercial sites, and keep them running.",
     "Our leadership comes from the plant floor. We build, test and commission, rather than just advise.",
     "From a single distribution board to a plant-wide control system, the work is planned, documented and tested to the standards industrial and commercial sites demand.",
     [("Electrical installation", "Industrial and commercial electrical installation, from power distribution to final connections, delivered safely and to standard."),
      ("Control systems design and commissioning", "Design, panel build, programming and commissioning of control systems that are documented and maintainable."),
      ("Industrial automation", "Automation of machines and processes to improve throughput, consistency and safety on site."),
-     ("Technical support and maintenance", "Planned and reactive maintenance and fault-finding that keep your equipment available.")],
+     ("Security systems", "Intruder alarms, CCTV and access control from Ajax Systems, Texecom, Hikvision, Dahua, IDEMIA and ZKTeco, designed, installed and maintained."),
+     ("Technical support and maintenance", "Planned and reactive maintenance and fault-finding that keep your equipment and systems available.")],
     [("Survey", "Site inspection and a clear scope of the existing installation and requirements."),
      ("Design", "Drawings, specifications and a bill of materials you can sign off."),
      ("Install and commission", "Installation, testing and commissioning, with documentation handed over."),
      ("Maintain", "Support and maintenance to keep equipment running and safe.")],
-    "", "Planning an installation, upgrade or automation project?",
-    "Hello Altravex Technical, I'd like to discuss an electrical or automation project.",
-    "Altravex Technical | Electrical, control systems and industrial automation",
-    "Electrical installation, control systems design and commissioning, industrial automation and technical maintenance in Zimbabwe and South Africa.")
+    security_block() + partners_block(["ajax", "hikvision"], "Security technology partners", "Our security installations are built on established manufacturers with strong local support."),
+    "Planning an installation, security upgrade or automation project?",
+    "Hello Altravex Technical, I'd like to discuss an electrical, security or automation project.",
+    "Altravex Technical | Electrical, control, automation and security systems",
+    "Electrical installation, control systems, industrial automation, and security systems: intruder alarms, CCTV and access control (Ajax, Texecom, Hikvision, Dahua, IDEMIA, ZKTeco).")
 
 division("trade", "03", "Altravex Trade", "Sourcing, supply and cross-border trade",
     "Dependable supply across the Zimbabwe and South Africa corridor.",
     "We connect regional buyers with dependable suppliers and partners, with the compliance and documentation discipline that cross-border trade requires.",
     "Reliable sourcing is less about finding a supplier and more about trusting one.",
-    "We draw on the group's regional footprint and our affiliate in South Africa to source products and equipment, introduce vetted partners and keep the paperwork right at every border.",
+    "We draw on the group's regional network to source products and equipment, introduce vetted partners and keep the paperwork right at every border.",
     [("Product and equipment sourcing", "Locating the right products and equipment at the right specification, price and lead time."),
      ("Supplier and partner introductions", "Introductions to dependable suppliers and partners in the region, checked before you commit."),
      ("Trade documentation and compliance support", "Support with the documentation and compliance steps that cross-border shipments require."),
@@ -404,7 +445,7 @@ contact = f'''
         <li><span class="k">Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><span class="k">WhatsApp</span><a href="{wa()}" target="_blank" rel="noopener">{WA_DISPLAY}</a></li>
         <li><span class="k">Head office</span>Harare, Zimbabwe<br><span class="muted" style="font-size:.92rem">Meetings by appointment</span></li>
-        <li><span class="k">South Africa</span>Veritas Business Group (Pty) Ltd, regional affiliate</li>
+        <li><span class="k">South Africa</span>Veritas Business Group (Pty) Ltd<br><span class="muted" style="font-size:.92rem">Affiliate launching soon</span></li>
       </ul>
       <a class="btn wa" style="margin-top:32px" href="{wa()}" target="_blank" rel="noopener">{WA_ICON.replace('<svg','<svg width=18 height=18')} Chat on WhatsApp</a>
     </div>
