@@ -60,7 +60,9 @@ def header(active):
   </div>
 </header>'''
 
-FOOTER = f'''<footer class="site-footer">
+MARQUEE = '''<div class="marquee" aria-label="Technologies we work with"><div class="track"><span>OpenText</span><span>Ajax Systems</span><span>Hikvision</span><span>Dahua</span><span>Texecom</span><span>IDEMIA</span><span>ZKTeco</span><span>n8n</span><span>WhatsApp Business API</span><span>OpenText</span><span>Ajax Systems</span><span>Hikvision</span><span>Dahua</span><span>Texecom</span><span>IDEMIA</span><span>ZKTeco</span><span>n8n</span><span>WhatsApp Business API</span></div></div>'''
+FOOTER = f'''{MARQUEE}
+<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -71,7 +73,7 @@ FOOTER = f'''<footer class="site-footer">
       <div><h4>Divisions</h4><ul>{"".join(f'<li><a href="{k}.html">{n.replace("Altravex ","")}</a></li>' for k,n,_,_ in DIVS)}</ul></div>
       <div><h4>Contact</h4><ul><li>Harare, Zimbabwe</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v3</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
+    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v4</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
   </div>
 </footer>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}<span>WhatsApp us</span></a>
@@ -177,7 +179,6 @@ home = f'''
   <div class="stat"><b data-count="5">5</b><span>Sectors served</span></div>
   <div class="stat"><b data-count="2">2</b><span>Currencies quoted: USD and ZAR</span></div>
 </div></section>
-<div class="marquee" aria-label="Technologies we work with"><div class="track"><span>OpenText</span><span>Ajax Systems</span><span>Hikvision</span><span>Dahua</span><span>Texecom</span><span>IDEMIA</span><span>ZKTeco</span><span>n8n</span><span>WhatsApp Business API</span><span>OpenText</span><span>Ajax Systems</span><span>Hikvision</span><span>Dahua</span><span>Texecom</span><span>IDEMIA</span><span>ZKTeco</span><span>n8n</span><span>WhatsApp Business API</span></div></div>
 <section id="divisions">
   <div class="wrap">
     <div class="section-head">

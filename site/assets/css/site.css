@@ -455,10 +455,22 @@ section.navy > .wrap { position: relative; z-index: 1; }
 html.js .reveal { transform: translateY(40px); }
 html.js .split > div.reveal:first-child { transform: translateX(-40px); }
 html.js .services li.reveal { transform: translateX(30px); }
-html.js .reveal.in { transform: none; }
+html.js .reveal.in, html.js .split > div.reveal.in:first-child, html.js .services li.reveal.in { transform: none; opacity: 1; }
 .ver { opacity: .5; margin-left: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
   /* Keep fades and drawings; stop continuous movement only */
   .track, .chev, section.navy::before, .hero::after, html.js .hero-geo g, html.js .hero-geo path, .route-dot, .wa-float::before, body.div-digital .div-hero::after { animation: none !important; }
 }
+
+/* v4: puzzle assembly for tile grids */
+html.js .puzzle.reveal { opacity: 0; transform: translate(var(--px, 0), var(--py, 40px)) rotate(var(--rot, 0deg)) scale(.9);
+  transition: opacity .8s ease, transform 1.3s cubic-bezier(.22,1.15,.36,1); transition-delay: calc(var(--i, 0) * 70ms); }
+html.js .puzzle.reveal.in { opacity: 1; transform: none; }
+/* seam glow when the pieces lock together */
+.puzzle { --seam: rgba(31,92,255,0); }
+html.js .puzzle.reveal.in { animation: lock .9s ease-out calc(var(--i, 0) * 110ms + .85s) 1 both; }
+@keyframes lock { 0% { box-shadow: inset 0 0 0 1px rgba(120,150,255,0); } 35% { box-shadow: inset 0 0 0 1px rgba(120,150,255,.55); } 100% { box-shadow: inset 0 0 0 1px rgba(120,150,255,0); } }
+section:not(.navy) .puzzle.reveal.in { animation-name: lockl; }
+@keyframes lockl { 0% { box-shadow: inset 0 0 0 1px rgba(20,28,51,0); } 35% { box-shadow: inset 0 0 0 1px rgba(20,28,51,.35); } 100% { box-shadow: inset 0 0 0 1px rgba(20,28,51,0); } }
+@media (prefers-reduced-motion: reduce) { html.js .puzzle.reveal.in { animation: none !important; } }

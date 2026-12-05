@@ -51,6 +51,24 @@
   });
   document.querySelectorAll('.motif').forEach(function (m) { els.push(m); });
 
+  // 4b. Puzzle: tiles of each grid fly in from outside their position and lock together
+  ['.pillars', '.divisions', '.sectors', '.partners', '.sec-grid', '.steps', '.stats .wrap'].forEach(function (gs) {
+    document.querySelectorAll(gs).forEach(function (grid) {
+      var kids = Array.prototype.slice.call(grid.children); if (!kids.length) return;
+      var gr = grid.getBoundingClientRect(), cx = gr.left + gr.width / 2, cy = gr.top + gr.height / 2;
+      kids.forEach(function (el, i) {
+        var r = el.getBoundingClientRect(), dx = (r.left + r.width / 2) - cx, dy = (r.top + r.height / 2) - cy;
+        var mag = Math.max(Math.hypot(dx, dy), 1), push = 170;
+        var px = dx / mag * push, py = dy / mag * push + 30;
+        if (Math.abs(dx) < 5 && Math.abs(dy) < 5) { py = 80; }
+        el.classList.add('puzzle');
+        el.style.setProperty('--px', px.toFixed(0) + 'px'); el.style.setProperty('--py', py.toFixed(0) + 'px');
+        el.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (2 + (i % 3))) + 'deg');
+        if (!el.classList.contains('reveal')) { el.classList.add('reveal'); el.style.setProperty('--i', Math.min(i, 6)); els.push(el); }
+      });
+    });
+  });
+
   // 5. Count-up numbers
   function countUp(el) {
     var end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null, dur = 1400;
