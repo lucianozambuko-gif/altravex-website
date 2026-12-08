@@ -73,7 +73,7 @@ FOOTER = f'''{MARQUEE}
       <div><h4>Divisions</h4><ul>{"".join(f'<li><a href="{k}.html">{n.replace("Altravex ","")}</a></li>' for k,n,_,_ in DIVS)}</ul></div>
       <div><h4>Contact</h4><ul><li>Harare, Zimbabwe</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v7</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
+    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v8</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
   </div>
 </footer>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}<span>WhatsApp us</span></a>

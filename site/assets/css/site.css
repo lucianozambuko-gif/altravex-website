@@ -512,3 +512,8 @@ body.div-digital .marquee.top .track span, body.div-intel .marquee.top .track sp
 .marquee.top .track span::after { background: var(--accent); opacity: .7; width: 5px; height: 5px; }
 html.js .marquee.top { opacity: 0; animation: rise .9s var(--ease) .7s forwards; }
 @media (max-width: 860px) { .marquee.top { margin-top: 36px; padding: 10px 0; } .marquee.top .track { animation-duration: 30s; } .marquee.top .track span { font-size: .85rem; padding: 0 22px; } .marquee::before, .marquee::after { width: 50px; } }
+
+/* v8: never scroll sideways (pieces animating in from off-screen must not widen the page) */
+html, body { max-width: 100%; overflow-x: clip; }
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
+main, .site-footer, .marquee { max-width: 100vw; overflow-x: clip; }
