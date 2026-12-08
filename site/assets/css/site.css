@@ -496,3 +496,12 @@ section.mist { background: rgba(244,245,248,.72); }
 
 /* v5: the canvas replaces the hero light sweep */
 .hero::after { display: none; }
+
+/* v6: brand strip under the header, light and running the other way */
+.marquee.top { background: rgba(255,255,255,.82); color: var(--navy); padding: 13px 0; border-bottom: 1px solid var(--line); }
+.marquee.top::before { background: linear-gradient(90deg, #fff, transparent); }
+.marquee.top::after { background: linear-gradient(-90deg, #fff, transparent); }
+.marquee.top .track { animation-duration: 44s; animation-direction: reverse; }
+.marquee.top .track span { font-size: .95rem; padding: 0 34px; color: var(--slate); }
+.marquee.top .track span::after { background: var(--accent); opacity: .6; width: 5px; height: 5px; }
+@media (max-width: 860px) { .marquee.top { padding: 10px 0; } .marquee.top .track { animation-duration: 30s; } .marquee.top .track span { font-size: .85rem; padding: 0 24px; } .marquee::before, .marquee::after { width: 50px; } }
