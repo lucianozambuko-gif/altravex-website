@@ -399,8 +399,8 @@ html.js .hero h1, html.js .div-hero h1 { animation: none; opacity: 1; transform:
 .verb::after { content: ""; position: absolute; left: 0; bottom: .06em; height: 3px; width: 100%; background: #1f5cff; transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
 .verb.on { color: #24418f; }
 .verb.on::after { transform: scaleX(1); }
-.verb:nth-of-type(2).on::after { background: #c26a12; } .verb:nth-of-type(2).on { color: #9a540e; }
-.verb:nth-of-type(3).on::after { background: #6b2533; } .verb:nth-of-type(3).on { color: #6b2533; }
+.verb.v2.on::after { background: #c26a12; } .verb.v2.on { color: #9a540e; }
+.verb.v3.on::after { background: #6b2533; } .verb.v3.on { color: #6b2533; }
 
 /* Hero line field keeps moving slowly; mouse parallax via JS */
 .hero-geo { transition: transform .6s var(--ease); }
@@ -474,3 +474,25 @@ html.js .puzzle.reveal.in { animation: lock .9s ease-out calc(var(--i, 0) * 110m
 section:not(.navy) .puzzle.reveal.in { animation-name: lockl; }
 @keyframes lockl { 0% { box-shadow: inset 0 0 0 1px rgba(20,28,51,0); } 35% { box-shadow: inset 0 0 0 1px rgba(20,28,51,.35); } 100% { box-shadow: inset 0 0 0 1px rgba(20,28,51,0); } }
 @media (prefers-reduced-motion: reduce) { html.js .puzzle.reveal.in { animation: none !important; } }
+
+/* ---------- v5: living background behind white sections ---------- */
+#bg-field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.bg-blobs { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.bg-blobs i { position: absolute; border-radius: 50%; width: 70vmax; height: 70vmax; opacity: .55; will-change: transform; }
+.bg-blobs i:nth-child(1) { left: -25vmax; top: -20vmax; background: radial-gradient(circle, rgba(31,92,255,.10), transparent 62%); animation: blobA 26s ease-in-out infinite alternate; }
+.bg-blobs i:nth-child(2) { right: -30vmax; top: 30vh; background: radial-gradient(circle, rgba(91,102,121,.12), transparent 62%); animation: blobB 32s ease-in-out infinite alternate; }
+.bg-blobs i:nth-child(3) { left: 20vw; bottom: -40vmax; background: radial-gradient(circle, var(--blob3, rgba(194,106,18,.07)), transparent 62%); animation: blobA 38s ease-in-out infinite alternate-reverse; }
+body.div-digital { --blob3: rgba(31,92,255,.09); }
+body.div-trade { --blob3: rgba(15,116,102,.09); }
+body.div-intel { --blob3: rgba(107,37,51,.08); }
+@keyframes blobA { to { transform: translate(18vw, 22vh) scale(1.15); } }
+@keyframes blobB { to { transform: translate(-22vw, -18vh) scale(.9); } }
+body { background: #fff; }
+section.mist { background: rgba(244,245,248,.72); }
+.stats { background: rgba(255,255,255,.55); backdrop-filter: blur(2px); }
+.division-card, .partner { background: rgba(255,255,255,.88); }
+@media (max-width: 860px) { .bg-blobs i { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .bg-blobs i { animation: none !important; } }
+
+/* v5: the canvas replaces the hero light sweep */
+.hero::after { display: none; }
