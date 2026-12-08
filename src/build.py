@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates the static Altravex site. Shared header/footer, one template per page."""
-import sys, os, hashlib
+import sys, os, hashlib, re
 OUT = sys.argv[1]
 def _ver():
     h = hashlib.sha1()
@@ -73,7 +73,7 @@ FOOTER = f'''{MARQUEE}
       <div><h4>Divisions</h4><ul>{"".join(f'<li><a href="{k}.html">{n.replace("Altravex ","")}</a></li>' for k,n,_,_ in DIVS)}</ul></div>
       <div><h4>Contact</h4><ul><li>Harare, Zimbabwe</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v6</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
+    <div class="foot-base"><span>&copy; <span id="yr">2026</span> Altravex Corporation Private Limited. All rights reserved. <span class="ver">Site v7</span></span><span>South African affiliate Veritas Business Group (Pty) Ltd: launching soon</span></div>
   </div>
 </footer>
 <a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}<span>WhatsApp us</span></a>
@@ -85,6 +85,16 @@ def cta(title="Tell us what you need to build, power or protect.", accent_msg=No
   <h2>{title}</h2>
   <div class="actions"><a class="btn light arrow" href="contact.html">Start a conversation</a><a class="btn wa" href="{wa(accent_msg or "Hello Altravex, I'd like to discuss a project.")}" target="_blank" rel="noopener">{WA_ICON.replace('<svg','<svg width=18 height=18')} WhatsApp</a></div>
 </div></section>'''
+
+def place_top_marquee(content):
+    """Puts the light brand strip inside the page header, right under the main buttons (or the intro text)."""
+    strip = MARQUEE.replace('class="marquee"', 'class="marquee top"', 1)
+    m = re.search(r'<div class="hero-actions">.*?</div>\n', content)
+    if not m:
+        m = re.search(r'<p class="lede">.*?</p>\n', content, re.S)
+    if not m:
+        return strip + "\n" + content
+    return content[:m.end()] + "    " + strip + "\n" + content[m.end():]
 
 def page(fname, title, desc, body_cls, active, content):
     html = f'''<!DOCTYPE html>
@@ -106,8 +116,7 @@ def page(fname, title, desc, body_cls, active, content):
 <body class="{body_cls}">
 {header(active)}
 <main>
-{MARQUEE.replace('class="marquee"', 'class="marquee top"', 1)}
-{content}
+{place_top_marquee(content)}
 </main>
 {FOOTER}
 </body>
